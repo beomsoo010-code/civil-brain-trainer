@@ -1,0 +1,51 @@
+{
+  "name": "CIVIL CORTEX — 송덕수 민법 기반 무순서 두뇌트레이닝 OS",
+  "version": "v1.0.0",
+  "statuteBaseline": "대한민국 민법 [시행 2026. 3. 17.] [법률 제21454호]",
+  "doctrineBaseline": "송덕수 『신민법강의』 전 편(민법총칙·물권법·채권총론·채권각론·친족상속법) 및 대법원 전원합의체·리딩 판례",
+  "cognitiveDesign": "Zero-Order Interleaved Retrieval (목차·진도 잠금 0%, 블라인드 출처 추론 기본 탑재)",
+  "expansionSlots": [
+    { "code": "CIV", "label": "민법 (기본 탑재 완료)", "active": true },
+    { "code": "EXEC", "label": "민사집행법 (배당·보전·경매 퍼즐 확장 슬롯)", "active": true },
+    { "code": "REG", "label": "부동산등기법 (등기 가부·순위 추론 확장 슬롯)", "active": true },
+    { "code": "PROC", "label": "민사소송법 (기판력·변론주의 공방 확장 슬롯)", "active": true }
+  ],
+  "engines": [
+    {
+      "id": "deck",
+      "name": "오믹스 랜덤 실전 덱",
+      "tabId": "tab-deck",
+      "features": ["zero-order-omni-shuffle", "5-round-interleaved-sprint", "sm2-weakness-due-queue", "part-and-subject-filter"]
+    },
+    {
+      "id": "battle",
+      "name": "청구원인·항변·재항변 3단 공방 도장",
+      "tabId": "tab-battle",
+      "features": ["blind-domain-default-on", "3-stage-claim-defense-rebuttal-chain", "party-diagram", "instant-article-popover", "1st-2nd-exam-keywords"]
+    },
+    {
+      "id": "reversal",
+      "name": "단서 추가형 승소 반전 추론 (베이즈)",
+      "tabId": "tab-reversal",
+      "features": ["4-sequential-clues", "legal-noise-clue-detection", "log-odds-reference-curve", "brier-score-calibration"]
+    },
+    {
+      "id": "blitz",
+      "name": "내 상식 vs 대법원 판례 함정 블리츠",
+      "tabId": "tab-blitz",
+      "features": ["intuition-vs-precedent-clash", "confidence-weighted-metacognition", "optional-15s-timer", "high-risk-misconception-tag"]
+    },
+    {
+      "id": "feynman",
+      "name": "파인만 3줄 법리 해체 & 레드팀 공방",
+      "tabId": "tab-feynman",
+      "features": ["3-line-premise-rule-exception-deconstruction", "keyword-rubric-feedback", "3-round-plaintiff-defendant-redteam", "45-legal-principle-network"]
+    },
+    {
+      "id": "codex",
+      "name": "2026 현행 민법전 & 확장팩 패처",
+      "tabId": "tab-codex",
+      "features": ["1200-article-offline-instant-search", "exec-reg-proc-json-patch-validator", "snapshot-rollback", "ai-pack-prompt-generator", "local-backup-restore"]
+    }
+  ]
+}

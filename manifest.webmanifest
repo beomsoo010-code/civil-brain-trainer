@@ -1,0 +1,31 @@
+{
+  "name": "CIVIL CORTEX — 민법 무순서 두뇌트레이닝",
+  "short_name": "민법코텍스",
+  "description": "송덕수 민법 및 2026 현행 민법전(1,200조문) 기반 목차 무관 교차 추론·법정 공방·단서 반전·함정 블리츠 두뇌트레이닝 OS",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f4ed",
+  "theme_color": "#162032",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icons/icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

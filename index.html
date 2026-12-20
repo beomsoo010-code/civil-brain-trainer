@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="송덕수 신민법강의 및 2026.3.17. 시행 현행 민법 1,200조문 기반 목차·순서 무관 교차 추론 두뇌트레이닝 웹앱(PWA)">
+  <meta name="theme-color" content="#162032">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="민법코텍스">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem("civil_cortex_color_scheme");
+      if (s === "light" || s === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch {}
+  </script>
+  <!-- PWA_ASSETS_START -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon-192.svg">
+  <!-- PWA_ASSETS_END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+  <title>CIVIL CORTEX — 송덕수 민법 기반 무순서 두뇌트레이닝 OS</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a href="#main-workspace" class="skip-link">본문 훈련 영역으로 바로 이동</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <span class="brand-seal" aria-hidden="true">⚖</span>
+        <div class="brand-copy">
+          <h1 class="brand-title">CIVIL CORTEX</h1>
+          <p class="brand-subtitle">송덕수 민법 · 2026 현행 민법전 무순서 교차 추론 훈련소</p>
+        </div>
+      </div>
+
+      <div class="header-controls" role="group" aria-label="읽기 및 화면 설정">
+        <span id="header-stat-badge" class="stat-chip">해결 0/155 · 연속 0일</span>
+        <button type="button" id="btn-font-down" class="ctrl-btn" aria-label="글자 작게" title="글자 작게">A−</button>
+        <button type="button" id="btn-font-up" class="ctrl-btn" aria-label="글자 크게" title="글자 크게">A+</button>
+        <button type="button" id="btn-theme-toggle" class="ctrl-btn" aria-label="화면 테마 전환" title="화면 테마 전환">테마</button>
+      </div>
+    </div>
+
+    <nav class="primary-tabs-wrap" aria-label="훈련 엔진 선택">
+      <div class="tablist" role="tablist" aria-label="민법 두뇌트레이닝 엔진">
+        <button type="button" role="tab" id="tab-deck" aria-selected="true" data-tab="deck">랜덤 덱</button>
+        <button type="button" role="tab" id="tab-battle" aria-selected="false" data-tab="battle">3단 법정 공방</button>
+        <button type="button" role="tab" id="tab-reversal" aria-selected="false" data-tab="reversal">단서 반전 추론</button>
+        <button type="button" role="tab" id="tab-blitz" aria-selected="false" data-tab="blitz">상식 vs 판례</button>
+        <button type="button" role="tab" id="tab-feynman" aria-selected="false" data-tab="feynman">3줄 해체·모델</button>
+        <button type="button" role="tab" id="tab-codex" aria-selected="false" data-tab="codex">현행 민법전·확장</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-workspace" tabindex="-1" class="workspace">
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite" hidden></div>
+
+    <section id="panel-deck" role="tabpanel" aria-labelledby="tab-deck" class="tab-panel">
+      <div class="panel-inner" id="mount-deck"></div>
+    </section>
+
+    <section id="panel-battle" role="tabpanel" aria-labelledby="tab-battle" class="tab-panel" hidden="until-found">
+      <div class="panel-inner" id="mount-battle"></div>
+    </section>
+
+    <section id="panel-reversal" role="tabpanel" aria-labelledby="tab-reversal" class="tab-panel" hidden="until-found">
+      <div class="panel-inner" id="mount-reversal"></div>
+    </section>
+
+    <section id="panel-blitz" role="tabpanel" aria-labelledby="tab-blitz" class="tab-panel" hidden="until-found">
+      <div class="panel-inner" id="mount-blitz"></div>
+    </section>
+
+    <section id="panel-feynman" role="tabpanel" aria-labelledby="tab-feynman" class="tab-panel" hidden="until-found">
+      <div class="panel-inner" id="mount-feynman"></div>
+    </section>
+
+    <section id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" class="tab-panel" hidden="until-found">
+      <div class="panel-inner" id="mount-codex"></div>
+    </section>
+  </main>
+
+  <nav id="mobile-dock" class="mobile-dock" aria-label="모바일 하단 빠른 전환">
+    <button type="button" class="dock-btn" data-dock-tab="deck" aria-current="page">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.4"/><circle cx="15.5" cy="8.5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="8.5" cy="15.5" r="1.4"/><circle cx="15.5" cy="15.5" r="1.4"/></svg>
+      <span>랜덤덱</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-tab="battle">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M5 7h14M3 13l2-6 2 6a3 3 0 0 1-4 0zM17 13l2-6 2 6a3 3 0 0 1-4 0z"/><path d="M8 21h8"/></svg>
+      <span>공방</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-tab="reversal">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 19h18M4 15l4-5 4 3 5-7 3 2"/></svg>
+      <span>반전</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-tab="blitz">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      <span>함정</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-tab="feynman">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      <span>3줄해체</span>
+    </button>
+    <button type="button" class="dock-btn" data-dock-tab="codex">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>민법전</span>
+    </button>
+  </nav>
+
+  <!-- Non-blocking Top-Layer Statute Popover Dialog -->
+  <dialog id="article-popover" popover="auto" class="statute-popover" aria-labelledby="article-popover-title">
+    <div class="popover-head">
+      <div>
+        <span id="article-popover-meta" class="statute-meta">대한민국 민법 [시행 2026. 3. 17.]</span>
+        <h2 id="article-popover-title" class="statute-title">조문 원문</h2>
+      </div>
+      <button type="button" id="btn-close-article-popover" class="btn-subtle btn-sm" aria-label="조문 창 닫기">닫기 ✕</button>
+    </div>
+    <div id="article-popover-body" class="statute-body"></div>
+  </dialog>
+
+  <!-- Native Blocking Modal Confirmation Dialog -->
+  <dialog id="confirm-dialog" class="confirm-modal" aria-labelledby="confirm-dialog-title">
+    <h1 id="confirm-dialog-title" class="dialog-title">작업 확인</h1>
+    <p id="confirm-dialog-body" class="dialog-body"></p>
+    <form method="dialog" class="dialog-actions">
+      <button type="submit" value="cancel" class="btn-secondary" autofocus>취소</button>
+      <button type="submit" value="confirm" class="btn-danger" id="confirm-dialog-ok">실행</button>
+    </form>
+  </dialog>
+
+  <!-- STANDALONE_DATA_HOOK -->
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
